@@ -1,0 +1,16 @@
+services:
+  ketel-sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: ketel-sql-local
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      SA_PASSWORD: ${SA_PASSWORD:-KetelLocal_2026!Secure}
+    ports:
+      - "14331:1433"
+    volumes:
+      - ketel-sql-data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  ketel-sql-data:
